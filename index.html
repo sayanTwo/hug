@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hug Day for Kumkum 💞</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+ height:100vh;
+ overflow:hidden;
+ font-family:'Poppins',sans-serif;
+ background:radial-gradient(circle at top,#ffd9ec,#ffc0e1,#ff9ecf,#ff87c5);
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ cursor:none;
+}
+
+/* animated glowing orbs background */
+.orb{
+ position:absolute;
+ border-radius:50%;
+ filter:blur(40px);
+ opacity:.6;
+ animation:float 18s infinite alternate ease-in-out;
+}
+@keyframes float{
+ from{transform:translateY(-40px) translateX(-40px)}
+ to{transform:translateY(40px) translateX(40px)}
+}
+
+.card{
+ backdrop-filter:blur(20px);
+ background:rgba(255,255,255,.25);
+ border:1px solid rgba(255,255,255,.4);
+ padding:45px 35px;
+ border-radius:35px;
+ text-align:center;
+ box-shadow:0 25px 60px rgba(255,0,128,.25);
+ max-width:420px;
+ animation:fade 2s ease;
+ position:relative;
+ z-index:2;
+}
+@keyframes fade{from{opacity:0; transform:scale(.8)} to{opacity:1; transform:scale(1)}}
+
+h1{
+ font-family:'Great Vibes',cursive;
+ font-size:42px;
+ color:#fff;
+ text-shadow:0 0 15px #ff4db8;
+ margin-bottom:10px;
+}
+
+.subtitle{
+ color:#fff;
+ font-size:15px;
+ opacity:.9;
+ margin-bottom:25px;
+}
+
+.message{
+ min-height:80px;
+ color:#fff;
+ font-size:16px;
+ line-height:1.6;
+}
+
+button{
+ margin-top:25px;
+ padding:14px 32px;
+ border:none;
+ border-radius:40px;
+ font-size:17px;
+ background:linear-gradient(45deg,#ff4db8,#ff9adf);
+ color:white;
+ cursor:pointer;
+ transition:.4s;
+ box-shadow:0 10px 30px rgba(255,0,140,.4);
+}
+button:hover{transform:scale(1.1) rotate(-1deg)}
+
+
+.loveMeter{
+ height:8px;
+ width:100%;
+ border-radius:20px;
+ background:rgba(255,255,255,.3);
+ margin-top:25px;
+ overflow:hidden;
+}
+
+.loveFill{
+ height:100%;
+ width:0%;
+ background:linear-gradient(90deg,#fff,#ff4db8);
+ transition:2.5s ease;
+}
+
+.footer{
+ margin-top:22px;
+ font-size:13px;
+ color:#fff;
+ opacity:.85;
+}
+
+/* cursor hearts */
+.heartTrail{
+ position:fixed;
+ pointer-events:none;
+ font-size:18px;
+ color:#ff77b7;
+ animation:fadeUp 1s linear forwards;
+}
+@keyframes fadeUp{
+ to{transform:translateY(-25px);opacity:0}
+}
+
+
+/* hugging effect */
+.hugging{
+ transform:scale(1.15);
+ filter:drop-shadow(0 0 25px #fff);
+}
+
+.hugImg{width:90px; filter:drop-shadow(0 0 12px white); animation:pulse 1.5s infinite}
+
+.hugImg{
+width: 160px;
+border-radius:20px;
+filter: drop-shadow(0 12px 25px rgba(210, 105, 30, 0.5));
+animation:hugFloat 3s ease-in-out infinite, hugBeat 1.2s ease-in-out infinite;
+transition:transform .3s;
+}
+
+#hug{
+ display:none;
+}
+
+.hugImg:hover{
+transform:scale(1.08) rotate(-2deg);
+}
+
+@keyframes hugFloat{
+0%,100%{transform:translateY(0)}
+50%{transform:translateY(-12px)}
+}
+
+@keyframes hugBeat{
+0%,100%{filter:drop-shadow(0 0 10px #fff)}
+50%{filter:drop-shadow(0 0 25px #ff9adf)}
+}
+
+</style>
+</head>
+<body>
+
+<!-- glowing background orbs -->
+<div class="orb" style="width:220px;height:220px;background:#ff6ec7;top:10%;left:15%"></div>
+<div class="orb" style="width:260px;height:260px;background:#ffa3e6;bottom:5%;right:10%;animation-delay:3s"></div>
+<div class="orb" style="width:180px;height:180px;background:#ff87c5;top:60%;left:70%;animation-delay:6s"></div>
+
+<div class="card">
+<h1>Happy Hug Day Kumkum 💗</h1>
+<div class="subtitle">Press & hold to feel Kuchhu-Puchhu's hug getting tighter 🤍</div>
+
+<div class="hugEmoji" id="hug"><img src="HUG_IMAGE.png" class="hugImg"></div>
+
+<div class="message" id="text">
+Press the button and feel my arms around you 🤗🤍
+</div>
+
+<button id="btn">Press & Hold 🤍</button>
+
+<div class="loveMeter"><div class="loveFill" id="fill"></div></div>
+
+<div class="footer">Distance means nothing when hearts are this close — Sayan ❤️</div>
+</div>
+
+<audio id="music" loop>
+<source src="YOUR_SONG.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const btn=document.getElementById("btn");
+const text=document.getElementById("text");
+const hug=document.getElementById("hug");
+const fill=document.getElementById("fill");
+const music=document.getElementById("music");
+
+const msg="Kumkum... I'm holding you closer now. Every second you hold, my hug gets tighter, warmer, and filled with more love. I wish you could feel my heartbeat right now. Happy Hug Day my love — Yours forever, Sayan 💖";
+
+let holding=false;
+let progress=0;
+let interval=null;
+let heartsRunning=false;
+
+btn.onmousedown=startHug;
+btn.ontouchstart=startHug;
+
+document.onmouseup=endHug;
+document.ontouchend=endHug;
+
+function startHug(){
+ if(holding) return; // prevents re-trigger spam
+
+ holding=true;
+
+ // reset if starting again
+ progress=0;
+ fill.style.width="0%";
+ text.innerHTML="";
+ hug.style.display="block";
+
+ music.currentTime=0;
+ music.play();
+
+ interval=setInterval(()=>{
+  if(progress<100){
+   progress+=2;
+   fill.style.width=progress+"%";
+   hug.classList.add("hugging");
+
+   if(progress%10===0){
+     text.innerHTML+="❤️";
+   }
+  }
+  else{
+   clearInterval(interval);
+   interval=null;
+   typeMessage();
+  }
+ },80);
+}
+
+function endHug(){
+ if(!holding) return;
+ holding=false;
+ clearInterval(interval);
+ interval=null;
+ hug.classList.remove("hugging");
+}
+
+function typeMessage(){
+ text.innerHTML="";
+ let i=0;
+
+ function type(){
+  if(i<msg.length){
+   text.innerHTML+=msg.charAt(i);
+   i++;
+   setTimeout(type,35);
+  }
+ }
+ type();
+
+ if(!heartsRunning){
+   heartsRunning=true;
+   createHearts();
+ }
+}
+
+function createHearts(){
+ setInterval(()=>{
+  const h=document.createElement("div");
+  h.className="heartTrail";
+  h.innerHTML="💗";
+  h.style.left=Math.random()*window.innerWidth+"px";
+  h.style.top=Math.random()*window.innerHeight+"px";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),1000);
+ },120);
+}
+
+/* cursor trail */
+document.addEventListener("mousemove",e=>{
+ const el=document.createElement("div");
+ el.className="heartTrail";
+ el.innerHTML="❤";
+ el.style.left=e.clientX+"px";
+ el.style.top=e.clientY+"px";
+ document.body.appendChild(el);
+ setTimeout(()=>el.remove(),900);
+});
+</script>
+
+
+</body>
+</html>
